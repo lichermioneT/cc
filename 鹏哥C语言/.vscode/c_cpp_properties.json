@@ -1,0 +1,47 @@
+// {
+//     "configurations": [
+//         {
+//             "name": "Linux",
+//             "includePath": [
+//                 "${workspaceFolder}/**"
+//             ],
+//             "defines": [],
+//             "cStandard": "c17",
+//             "cppStandard": "gnu++14",
+//             "intelliSenseMode": "linux-gcc-x64"
+//         }
+//     ],
+//     "version": 4
+// }
+
+// {
+//     "configurations": [
+//         {
+//             "name": "Linux", // 配置名称，通常是操作系统的名称
+//             "includePath": [
+//                 "${workspaceFolder}/**" // 包含路径，用于代码提示、补全和错误检查。`${workspaceFolder}/**`表示包含工作区文件夹中的所有文件
+//             ],
+//             "defines": [], // 预定义宏，可以在此处定义宏变量，编译时将自动应用
+//             "cStandard": "c17", // C 标准版本，这里设置为 C17
+//             "cppStandard": "gnu++14", // C++ 标准版本，这里设置为 GNU C++14
+//             "intelliSenseMode": "linux-gcc-x64" // IntelliSense 模式，指定用于代码分析的编译器类型和架构
+//         }
+//     ],
+//     "version": 4 // 配置文件版本
+// }
+{
+    "configurations": [
+        {
+            "name": "Linux",
+            "includePath": [
+                "${workspaceFolder}/**"
+            ],
+            "defines": [],
+            "compilerPath": "/usr/bin/gdb",
+            "cStandard": "c17",
+            "cppStandard": "c++14",
+            "intelliSenseMode": "linux-clang-x64"
+        }
+    ],
+    "version": 4
+}
