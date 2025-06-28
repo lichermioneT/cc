@@ -12,4 +12,13 @@
 //  int a =100;
 //  return 0;
 // }
-// //"/usr/bin/gdb" --interpreter=mi --tty=${DbgTerm} 0<"/tmp/Microsoft-MIEngine-In-r1e1k4gc.pcy" 1>"/tmp/Microsoft-MIEngine-Out-nnumjl0s.nfr"
+//
+
+
+客户端
+操作系统
+驱动
+硬件
+
+
+
