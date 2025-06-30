@@ -24,5 +24,31 @@ int main()
     printf("%zu\n",sizeof(long long));
     printf("%zu\n",sizeof(float));
     printf("%zu\n",sizeof(double));
+    
+    printf("------------------------\n");
+    printf("%zu\n",sizeof(ch));
+    printf("%zu\n",sizeof(s1));
+    printf("%zu\n",sizeof(num1));
+    printf("%zu\n",sizeof(num2));
+    printf("%zu\n",sizeof(num3));
+    printf("%zu\n",sizeof(num4));
+    printf("%zu\n",sizeof(num5));
+
+    printf("------------------------\n");
+    printf("%zu\n",sizeof(char*));
+    printf("%zu\n",sizeof(short*));
+    printf("%zu\n",sizeof(int*));
+    printf("%zu\n",sizeof(long*));
+    printf("%zu\n",sizeof(long long*));
+    printf("%zu\n",sizeof(float*));
+    printf("%zu\n",sizeof(double *));
+
+    /*
+    *%zu 的组成含义：
+    %：格式说明的起始符号。
+    z：长度修饰符（表示对应的变量是 size_t 类型）。
+    u：无符号十进制整数（unsigned decimal）的格式说明符。
+     */
+
     return 0;
 }
