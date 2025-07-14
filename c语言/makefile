@@ -1,2 +1,2 @@
-mytest:1c语言常见概念.c
+mytest:2数据类型和变量.c
 	gcc -o $@ $^
