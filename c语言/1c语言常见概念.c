@@ -23,9 +23,9 @@ int main()
     /* printf("hello , bit\n"); */
     /* printf("hello , bit\n"); */ 
 
-// MAIN函数是C语言程序的入口
-// MAIN函数也是主函数
-// MAIN函数有且仅有一个
+// main函数是c语言程序的入口
+// main函数也是主函数
+// main函数有且仅有一个
 
 // 双引号括起来就是字符串
 //
@@ -108,6 +108,6 @@ int main()
 
     printf("%zd\n",strlen("c:\test\bit\114\test.c"));
 
-    return 0; // 这里面返回零，MAIN函数的返回值是INT，INT就是整型
+    return 0; // 这里面返回零，MAIN函数的返回值是int，int就是整型
 }
 
