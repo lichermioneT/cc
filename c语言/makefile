@@ -1,2 +1,2 @@
-mytest:2数据类型和变量.c
+mytest:3分支和循环.c
 	gcc -o $@ $^
