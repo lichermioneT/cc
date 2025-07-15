@@ -207,10 +207,17 @@ int main()
 /* 0x7fffb706737c */ 
 /* 0x7fffb7067380 */ 
 /* 0x7fffb7067384 */ 
+// 数组在内存是连续存放的
+// 随着下标的增长，地址是由于低到高增长的
+//
 
 
+// sizeof 操作符计算元素个数
 
-
+    int sz = sizeof arr / sizeof arr[0];
+    printf("%d \n",sz);
+    printf("%zd\n", sizeof arr);
+    printf("%zd\n", sizeof arr[0]);
 
 
 
