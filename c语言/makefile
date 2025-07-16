@@ -1,2 +1,2 @@
-mytest:3分支和循环.c
+mytest:8函数.c
 	gcc -o $@ $^
