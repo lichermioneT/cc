@@ -1,5 +1,5 @@
 #include <stdio.h>
-
+#include <string.h>
 
 
 
@@ -28,6 +28,65 @@ void test2()
     if(x)
         printf("hhhh\n");
     return;
+}
+
+void set_arr(int arr[], int sz, int set)
+{
+    int i = 0;
+    for(i = 0; i < sz; i++)
+    {
+        arr[i] = set;
+    }
+}
+
+
+void print2(int arr[], int sz)
+{
+    int i = 0;
+    for(i  = 0; i < sz; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
+}
+
+void print3(int arr[][5], int r, int c)
+{
+    int i = 0;
+    for(i = 0; i < r; i++)
+    {
+        int j = 0;
+        for(j = 0; j < c; j++)
+        {
+            printf("%d ", arr[i][j]);
+        }
+
+        printf("\n");
+    }
+}
+
+
+
+int is_leap_year(int y)
+{
+    return (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
+}
+
+
+
+int get_days_of_month(int y, int m)
+{
+    
+    int days[] = {0,31,80,31,30,31,30,31,30,31,31,30,31,31};
+    if(m == 2 && is_leap_year(m))
+    {
+        return 29;
+    }
+    else
+    {
+        return days[m];
+    }
+
 }
 
 int main()
@@ -66,7 +125,93 @@ int main()
 // 没写默认是int返回值类型
 //
 
+
+
+// 数组做函数参数
+
+    /* int arr[] = {1,2,3,4,5,6,7,8,9,10}; */
+    /* int sz = sizeof(arr) / sizeof(arr[0]); */    
     
+    /* set_arr(arr, sz, -1); */
+    /* print2(arr, sz); */    
+
+
+//  1.数组传参的时候，实参就写数组名就行 ，形式参数也是数组
+//  2.实参和形式参数可以一样，也可以不一样的
+//  3.函数设计功能单一，置零就是置零，打印就是打印
+//  4.形式参数是实际参数
+
+
+// 形式参数和实际参数匹配
+
+
+    /* int arr[3][5] = {1,2,3,4,5,6,7,8,9,1,11,12,1,3,14}; */
+    /* print3(arr,3,5); */
+
+// 二维数组行可以省略
+// 二维数组传参数也是数组名
+// 接收的时候行可以省略
+    
+
+// 某年某月多少天
+
+    /* int year = 0; */
+    /* int month = 0; */
+
+    /* scanf("%d %d", &year, &month); */
+    /* int day = get_days_of_month(year, month); */
+
+    /* printf("%d\n", day); */
+
+// 链式访问
+// 返回值作为其他函数的参数
+
+    /* printf("%zu \n", strlen("asdf")); */
+    /* printf("%d",printf("%d", printf("%d", 43))); */
+
+// 函数的声明和定义
+// 函数和变量都要先声明后使用
+// 函数声明的时候，函数的形参可以省略
+
+// add.c // 实现
+// add.h // 声明
+// main.c 包含就头文件就行了
+
+// 大型项目拆分成很多文件
+// 团队协作
+// 代码模块化更加清晰
+// 代码的隐藏
+
+// static
+// extern:声明外部符号的
+
+
+// 局部变量的声明周期就是局部范围
+// 全局变量的声明周期就是整型项目工程
+
+
+// extern int a
+//
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
