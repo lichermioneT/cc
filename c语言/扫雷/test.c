@@ -13,8 +13,8 @@ void game()
     InitBoard(show, ROWS, COLS, '*');
 
     // 打印棋盘
-    Displayboard(show, ROW, COL);
-    Displayboard(mine, ROW, COL);
+    // Displayboard(show, ROW, COL);
+    // Displayboard(mine, ROW, COL);
 
     // 布置雷
     SetMine(mine, ROW, COL);

@@ -1,2 +1,2 @@
-mytest:10扫雷.c
+mytest:12函数递归.c
 	gcc -o $@ $^

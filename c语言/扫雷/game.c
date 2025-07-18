@@ -82,7 +82,7 @@ int get_mine_count(char mine[ROWS][COLS], int row, int col)
 
 
 
-void FindMine(char mine[ROW][COL], char show[ROW][COL], int row, int col)
+void FindMine(char mine[ROWS][COLS], char show[ROWS][COLS], int row, int col)
 {
 
     // 输入坐标
