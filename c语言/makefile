@@ -1,2 +1,2 @@
-mytest:12函数递归.c
+mytest:13操作符.c
 	gcc -o $@ $^
