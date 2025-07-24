@@ -1,2 +1,2 @@
-mytest:13操作符.c
+mytest:15指针2.c
 	gcc $^ 
