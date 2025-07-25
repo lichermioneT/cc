@@ -1,2 +1,2 @@
-mytest: 16指针2.c
+mytest: 18指针4.c
 	gcc $^ 

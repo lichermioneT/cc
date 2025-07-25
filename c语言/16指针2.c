@@ -38,6 +38,21 @@ size_t mystrlen3(const char* str)
     return count;
 }
 
+void swap(int x, int y)
+{
+    int  temp = x;
+    x = y;
+    y = temp;
+}
+
+
+void swap1(int* x, int* y)
+{
+    int temp = *x;
+    *x = *y;
+    *y = temp;
+}
+
 int main()
 {
 
@@ -190,13 +205,24 @@ int main()
 // relesase不会断言的
 
 
-    char ch[] = "asdfaa";
-   size_t len =  mystrlen3(ch);
+    /* char ch[] = "asdfaa"; */
+   /* size_t len =  mystrlen3(ch); */
 
+    
+    int a = 10;
+    int b = 20;
+    printf("交换之前\n");
+    printf("a = %d\n", a);
+    printf("b = %d\n", b);
+    
+    /* swap(a, b); */  // 值传递，函数传参数相当于 int x = a, int y = b
+                      // 实际传参形式参数是实际参数临时拷贝，形式参数的修改不会影响实际参数。
 
-
-
-
+    swap1(&a, &b);     // 地址传递，函数传参数相当于 int* x = &a, int* y = &b;
+    
+    printf("交换之后\n");
+    printf("a = %d\n", a);
+    printf("b = %d\n", b);
 
 
 
