@@ -54,7 +54,8 @@ int main()
     sizeof(&a[0] + 1)     → 8   // int*，加法后还是指针
 */
 
-
+// sdfafafsdfsdf
+// sdafsdf
 
 
 
