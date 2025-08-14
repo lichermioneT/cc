@@ -1,0 +1,62 @@
+{
+    "tasks": [
+        {
+            // 任务类型，这里是 "cppbuild"，表示 VS Code 用来构建 C/C++ 代码的任务
+            "type": "cppbuild",
+
+            // 任务标签（名字），会显示在 VS Code 的任务列表里
+            "label": "C/C++: gcc 生成活动文件",
+
+            // 要调用的编译器路径，这里是 GCC 在 Linux 下的常见路径
+            "command": "/usr/bin/gcc",
+
+            // 编译器参数数组（按顺序执行）
+            "args": [
+                // 让 GCC 在终端输出彩色诊断信息（错误、警告会有颜色）
+                "-fdiagnostics-color=always",
+
+                // 生成调试信息（gdb 可以用）
+                "-g",
+
+                // 指定头文件搜索路径（-I 后面是路径）
+                "-I",
+                "${workspaceFolder}/include/",
+
+                // 编译 src 目录下所有 .c 文件
+                "${workspaceFolder}/src/*.c",
+
+                // 编译项目根目录下的所有 .c 文件
+                "${workspaceFolder}/*.c",
+
+                // 指定输出文件名（-o 后跟输出路径）
+                "-o",
+                // 输出到当前文件所在目录的 exe 子目录下，并且文件名与源文件名（无扩展）相同
+                "${fileDirname}/exe/${fileBasenameNoExtension}"
+            ],
+
+            // 任务运行时的当前工作目录（cwd = current working directory）
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+
+            // 问题匹配器，用于解析 GCC 的编译输出，让 VS Code 能在“问题”面板中显示错误位置
+            "problemMatcher": [
+                "$gcc"
+            ],
+
+            // 任务分组
+            "group": {
+                // 任务种类，这里是 "build"（构建任务）
+                "kind": "build",
+                // 标记这是默认构建任务（按 Ctrl+Shift+B 会直接运行它）
+                "isDefault": true
+            },
+
+            // 额外说明，这里写的是 “调试器生成的任务”
+            "detail": "调试器生成的任务。"
+        }
+    ],
+
+    // tasks.json 文件的版本号，VS Code 目前常用 "2.0.0"
+    "version": "2.0.0"
+}
