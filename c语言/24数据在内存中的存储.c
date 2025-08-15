@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
+
 int  check_sys()
 {
     int t= 1;
@@ -162,29 +163,121 @@ int main()
     // printf("%X \n", num);
 
 
-    char a[1000];
-    int i = 0;
-    for(i = 0; i < 1000; i++)
-    {
-        a[i] = -1 -i;
-        // -1
-        // -2
-        // -128
-        // 127
-        // 126
-        // 1
-        //  0
+    // char a[1000];
+    // int i = 0;
+    // for(i = 0; i < 1000; i++)
+    // {
+    //     a[i] = -1 -i;
+    //     // -1
+    //     // -2
+    //     // -128
+    //     // 127
+    //     // 126
+    //     // 1
+        
+    //     //  0
 
-    }
+    // }
 
-    // 255
-    printf("%zd \n", strlen(a));
-
-
-
+    // // 255
+    // printf("%zd \n", strlen(a));
 
 
+    // 死循环
+    // unsigned char i = 0;
+    // for(i = 0; i <=  255; i++)
+    // {
+    //     printf("hello world \n");
+    // }
 
+    // 死循环
+    // unsigned int i;
+    // for(i = 0; i >= 0; i--)
+    // {
+    //     printf("hello world \n");
+    // }
+
+
+    // int a[4] = {1,2,3,4};
+
+    // int* ptr1 = (int*)(&a + 1); // 
+    // printf("%x  \n", ptr1[-1]);
+
+    // int* ptr2 = (int*)((int)a + 1);
+    // printf("%x  \n", *ptr2);
+
+
+// 修炼内功
+
+// 浮点数在内存当中的存储
+// IEEE754
+
+    // int n = 9;
+    // float* pfloat = (float*)&n;
+
+    // printf("n的值为: %d \n", n);
+    // printf("*pfloat的值为: %f \n", *pfloat);
+
+    // *pfloat = 9.0;
+
+    // printf("n的值为: %d \n", n);
+    // printf("*pfloat的值为: %f \n", *pfloat);
+
+// v = (-1)^s * M * 2^E
+// 5.5
+// 101.1 = (-1)^0 * 1.011 * 2^2
+// SME
+
+// M只需要存1.xxx后面的xxx数据
+
+// float
+// [ S |  EEEEEEEE  |  MMMMMMMMMMMMMMMMMMMMMMM ]
+//  1位    8位                23位
+
+// double
+// [ S |   EEEEEEEEEEE   | MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM ]
+//  1位       11位                                 52位
+
+// E无符号整数
+// 八位 0~255      中间数127
+// 11位 0~2047     中间数1023
+
+// E不全为0或不全为1，正常情况
+// E全为0
+// E全为1
+
+    // float f = 5.5f;
+    //(-1)^0 * 1.011 * 2^2
+    // 010000001  01100000000000000000000000
+    // 0100 0000 1011 0000 0000 0000 0000 0000
+    // 40B00000 
+
+    int n = 9;
+
+    // 0000 0000 0000 0000 0000 0000 0000 1001
+    // 0 00000000 00000000000000000001001
+    // (-1)^0 * 1.00000000000000000001001 * 2^-127
+    // (-1)^0 * 0.00000000000000000001001 * 2^-127
+
+    float* pfloat = (float*)&n;
+
+    printf("n的值为: %d \n", n);
+    printf("*pfloat的值为: %f \n", *pfloat);
+
+    *pfloat = 9.0;
+    // (-1)^0 * 1.001 * 2^3
+    //0 10000010 00100000000000000000000
+    
+    printf("n的值为: %d \n", n);
+    printf("*pfloat的值为: %f \n", *pfloat);
+
+
+// s sign 符号位
+// e exponent  指数位
+// m mantissa   尾数
+
+// 同样的存是存
+// 看你自己怎么读！！
 
 
 
