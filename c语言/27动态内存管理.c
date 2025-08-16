@@ -1,6 +1,23 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
+
+struct S
+{
+    int i;  //0-3
+    char c; //4
+    double d; // 8-15
+    int data[];
+    // int data[0]; 有些编译器需要写零
+};
+
+
+struct s2
+{
+    int i;
+    int* pi;
+};
 
 int main()
 {
@@ -147,21 +164,221 @@ int main()
 // 忘记释放
 
 
+    // if(0)
+    // {
+    //     char* GetMemory()
+    //     {
+    //         char* p = (char *)malloc(100);
+    //         return p;
+    //     }
+    //     void Test(void)
+    //     {
+    //         char *str = NULL;
+    //         str = GetMemory();        // char* p = str
+    //         strcpy(str, "hello world"); // 空指针解引用，error
+    //         printf("%s \n", str);
+    //         free(str);
+    //         str == NULL;
+    //     }
+
+    //     Test();
+    // }
 
 
+// 不能返回局部变量的地址
+// 可以放回局部变量
+// 局部变量会拷贝一份
+
+    // if(0)
+    // {
+    //     char* GetMemory(void)
+    //     {
+    //         char p[] = "hello world"; // 局部变量
+    //         return p;
+    //     }
+    //     void Test(void)
+    //     {
+    //         char *str = NULL;
+    //         str = GetMemory();  // 野指针了已经是，
+    //         printf("%s \n", str);
+    //     }
+
+    //     Test();
+    // }
 
 
+    // if(1)
+    // {
+    //     void GetMemory(char **p, int num)
+    //     {
+    //         *p = (char *)malloc(num);
+    //     }
+    //     void Test(void)
+    //     {
+    //         char *str = NULL;
+    //         GetMemory(&str, 100);
+    //         strcpy(str, "hello");
+    //         printf("%s \n", str);
+    //         free(str);
+    //         str = NULL;
+    //     }
+
+    //     Test();
+
+    // }
+
+    // if(0)
+    // {
+    //     void Test(void)
+    //     {
+    //         char *str = (char *) malloc(100);
+    //         if(str == NULL)
+    //         {
+    //             perror("malloc");
+    //             return 1;
+    //         }
+
+    //         strcpy(str, "hello");
+    //         // free(str);
+    //         if(str != NULL)
+    //         {
+    //             strcpy(str, "world");
+    //             printf(str);
+    //         }
+
+    //         free(str);
+    //         str == NULL;
+    //     }
+    // }
+
+// malloc
+// 判断
+// 释放
+// 一对
+
+// 柔性数组
+// 结构体最后一个元素是未知大小的数组
+// 未知数组前面必须有元素
+// sizeof不会计算柔性数组的大小
+// 柔性数组使用malloc开辟空间，技巧sizeof() + 柔性数组想开辟的空间
+
+/*
+    // 柔性数组如何开辟空间
+    struct S* ps = (struct S*)malloc(sizeof(struct S) + 50*sizeof(int));
+
+    // printf("%zd \n", sizeof(struct S));
+    if(ps == NULL)
+    {
+        perror("malloc");
+        return 1;
+    }
+
+    int i = 0;
+    for(i = 0; i < 50; i++)
+    {
+        ps->data[i] = i + 1;
+    }
+
+    for(i = 0; i < 50; i++)
+    {
+        printf("%d ", ps->data[i]);
+    }
+    printf("\n");
+
+    // free(ps);
+    // ps == NULL;
 
 
+    struct S* ps2 = (struct S*)realloc(ps, sizeof(struct S) + 100 * sizeof(int));
+    if(ps2 == NULL)
+    {
+        perror("realloc");
+        return 1;
+    }
+    else
+    {
+        ps = ps2;
+        ps2 = NULL;
+    }
 
 
+    for(i = 50; i < 100; i++)
+    {
+        ps->data[i] = i + 1;
+    }
+
+    for(i = 0; i < 100; i++)
+    {
+        printf("%d ", ps->data[i]);
+    }
+    printf("\n");
+
+    free(ps);
+    ps=NULL;
+*/
+
+// 开辟一块空间，然后返回地址！！！
+    struct s2* ps = (struct s2*)malloc(sizeof(struct s2));
+    if(ps == NULL)
+    {
+        perror("malloc");
+        return 1;
+    }
+    
+
+    int* p = (int*)malloc(sizeof(int) * 100);
+    if(p == NULL)
+    {
+        perror("malloc");
+        return 1;
+    }
+    else
+    {
+        ps->pi = p;
+    }
+
+    ps->i = 100;
+
+    int i = 0;
+    for(i = 0; i < 100; i++)
+    {
+        ps->pi[i] = i + 1;
+    }
+
+    // 调整大小
+    int* temp = (int*)realloc(ps->pi, sizeof(int) * 120);
+    if(temp != NULL)
+    {
+        ps->pi = temp;
+        temp = NULL;
+    }
+    else
+    {
+        perror("realloc");
+        return 1;
+    }
+
+    for(i = 0; i < 120; i++)
+    {
+        printf(" %d : %d  \n", i, ps->pi[i]);
+    }
+
+// 释放
+// 肯定是结构体里面数据
+    free(ps->pi);
+    ps->pi=NULL;
+
+    free(ps);
+    ps=NULL;
 
 
+// c/c++程序内存的分配的几个区域
 
-
-
-
-
+// 内核空间（用户不能写代码）
+// 栈（向下生长）：局部变量，函数参数
+// 堆（向上生长）：动态内存
+// 数据段：      全局变量、静态数据
+// 代码段：      可执行代码、只读常量
 
 
 
