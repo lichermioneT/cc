@@ -51,3 +51,5 @@ int SeqListFind(SL* ps, SLDataType x);
 void SeqListSort(SL* ps);
 
 void SeqListDestory(SL* ps);
+
+void SeqListSort(SL* ps);

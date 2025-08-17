@@ -35,7 +35,11 @@ void SeqListCheckCapacity(SL* ps)
             perror("realloc");
             exit(-1);
         }
-        ps->a = tmp;
+        else
+        {
+            ps->a = tmp;
+            // tmp = NULL;
+        }
     }
 }
 
@@ -54,6 +58,7 @@ void SeqListPushBack(SL* ps,  SLDataType x)
 void SeqListPopBack(SL* ps)
 {
     assert(ps);
+     assert(ps->size > 0); // 空表不能删除
     ps->size--;
 }
 
@@ -75,6 +80,7 @@ void SeqListPushFront(SL* ps,  SLDataType x)
 void SeqListPopFront(SL* ps)
 {
     assert(ps);
+    assert(ps->size > 0);
     int i = 0;
     for(i = 0; i < ps->size-1; i++)
     {
@@ -89,6 +95,9 @@ void SeqListInsert(SL* ps, int pos, SLDataType x)
     assert(pos >= 0 && pos <= ps->size); // 允许在末尾插入
     SeqListCheckCapacity(ps);
 
+    // 0 1 34 7 x
+    // 3
+    // 4
     for(int i = ps->size - 1; i >= pos; i--)
     {
         ps->a[i + 1] = ps->a[i];
@@ -135,12 +144,37 @@ void SeqListDestory(SL* ps)
 
     free(ps->a);
     ps->a = NULL;
-
     ps->size = ps->capacity = 0;
 
 }
 
 
+void SeqListSort(SL* ps)
+{
+
+    int i = 0;
+    for(i = 0; i < ps->size-1; i++)  // size个元素，排列size-1次
+    {
+        int flag = 1;
+        int j = 0;
+        for(j = 0; j < ps->size - 1 - i; j++)
+        {
+            if(ps->a[j] > ps->a[j + 1])
+            {
+                int temp = ps->a[j];
+                ps->a[j] = ps->a[j + 1];
+                ps->a[j + 1]= temp;
+                flag = 0;
+            }
+
+        }
+
+        if(flag == 1)
+        {
+            break;
+        }
+    }
+}
 
 
 
