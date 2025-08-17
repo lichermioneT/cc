@@ -11,12 +11,18 @@ typedef struct ListNode
     struct ListNode* next;
     struct ListNode* prev;
     LTDataType data;
-
 }ListNode;
 
 ListNode* BuyListNode(LTDataType x);
 
 // void ListInit(ListNode** phead);
 ListNode* ListInit();
+
 void ListPrint(ListNode* phead);
+
 void ListPushBack(ListNode* phead, LTDataType x);
+void ListPopBack(ListNode* phead);
+
+
+void ListPushFront(ListNode* phead, LTDataType x);
+void ListPopFront(ListNode* phead);
