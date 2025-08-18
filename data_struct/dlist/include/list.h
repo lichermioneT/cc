@@ -26,3 +26,12 @@ void ListPopBack(ListNode* phead);
 
 void ListPushFront(ListNode* phead, LTDataType x);
 void ListPopFront(ListNode* phead);
+
+ListNode* ListFind(ListNode* phead, LTDataType x);
+
+void ListInsert(ListNode* pos, LTDataType x);
+void ListErase(ListNode* pos);
+
+
+void ListDestory(ListNode** phead);
+void ListClear(ListNode* phead);
