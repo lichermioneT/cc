@@ -13,6 +13,8 @@ typedef struct SListNode
 }SListNode;
 
 SListNode* BuySListNode(SListDataType x);
+void SListPrint(SListNode* phead);
+
 
 void SListPushBack(SListNode** phead, SListDataType x);
 
@@ -21,7 +23,6 @@ void SListPopBack(SListNode** phead);
 void SListPushFront(SListNode** phead, SListDataType x);
 void SListPopFront(SListNode** phead);
 
-void SListPrint(SListNode* phead);
 int  SListSize(SListNode* phead);
 
 SListNode* SListFind(SListNode* phead, SListDataType x);

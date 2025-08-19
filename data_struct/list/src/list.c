@@ -262,6 +262,7 @@ void SListEraseAfter(SListNode* pos)
 
 */
 
+
 SListNode* BuySListNode(SListDataType x)
 {
     SListNode* newnode = (SListNode*)malloc(sizeof(SListNode));
@@ -426,7 +427,6 @@ SListNode* SListFind(SListNode* phead, SListDataType x)
 
     return NULL;
 }
-
 
 
 
