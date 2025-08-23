@@ -172,5 +172,4 @@ HPDataType HeapTop(Heap* php)
     assert(php);
     assert(php->_size > 0);
     return php->_a[0];
-    
 }
