@@ -1,0 +1,27 @@
+{
+  "configurations": [
+    {
+      "browse": {
+        "databaseFilename": "${default}",
+        "limitSymbolsToIncludedHeaders": false
+      },
+      "includePath": [
+        "/opt/ros/noetic/include/**",
+        "/home/lic/Desktop/catkin_ws_noetic/src/atr_pkg/include/**",
+        "/home/lic/Desktop/catkin_ws_noetic/src/example_param_pkg/include/**",
+        "/home/lic/Desktop/catkin_ws_noetic/src/imu_pkg/include/**",
+        "/home/lic/Desktop/catkin_ws_noetic/src/lidar_pkg/include/**",
+        "/home/lic/Desktop/catkin_ws_noetic/src/ssr_pkg/include/**",
+        "/home/lic/Desktop/catkin_ws_noetic/src/vel_pkg/include/**",
+        "/home/lic/Desktop/catkin_ws_noetic/src/wp_simulation/include/**",
+        "/usr/include/**"
+      ],
+      "name": "ROS",
+      "intelliSenseMode": "gcc-x64",
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "gnu11",
+      "cppStandard": "c++14"
+    }
+  ],
+  "version": 4
+}

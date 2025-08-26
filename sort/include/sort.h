@@ -6,5 +6,6 @@
 
 
 void print_arr(int* a, int sz);
+
 void Insert_sort(int* a, int sz);
 void Shell_sort(int* a, int sz);

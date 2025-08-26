@@ -49,6 +49,8 @@ void QueuePush(queue* pq, QDataType x)
 
 }
 
+
+
 void QueuePop(queue* pq)
 {
     assert(pq);

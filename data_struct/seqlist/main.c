@@ -38,7 +38,7 @@ void test1()
     // 查找
     int pos = SeqListFind(&s1, 40);
     if (pos != -1)
-        printf("找到 40，下标 = %d\n", pos);
+        printf("找到 40,下标 = %d\n", pos);
     else
         printf("没找到 40\n");
 

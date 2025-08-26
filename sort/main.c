@@ -14,8 +14,8 @@ int main()
     }
 
     print_arr(arr, 50);
-    Shell_sort(arr,50);
-    print_arr(arr,50);
+    Shell_sort(arr, 50);
+    print_arr(arr, 50);
 
 
     return 0;

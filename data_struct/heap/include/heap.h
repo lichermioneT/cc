@@ -16,11 +16,10 @@ typedef struct Heap
 // 指针就是存放地址的
 
 void HeapInit(Heap* php, HPDataType* a, int n);
+
 void HeapDestory(Heap* php);
 
-void AdjustDown(HPDataType*a, int n, int root);
-
-void HeapSortDesc(int* a, int n);
+void HeapSort(int* a, int n);
 
 
 void HeapPush(Heap* php, HPDataType x);

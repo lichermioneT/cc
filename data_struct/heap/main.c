@@ -6,58 +6,43 @@
 int main()
 {
 
-// 二叉树非线性结构
+// 满二叉树
+// 2^(N)
 
-// 第一个节点，根节点
-// 父节点，子节点
+// 完全二叉树
+// k-1层是满的
+// 但是最后一层必须是从左到右
 
+// 树
+// 二叉树
+// 完全二叉树
+// 满二叉树
 
-// 任何一棵树都是根和子树构成的
+// 特性：每个节点的值 ≤ 其左右孩子的值
 
-// 堆是一个完全二叉树
-// 逻辑结构：完全二叉树
-// 物理结构：数组
+    int a[] = {1,2,35,9,76,6,99,33,477,633,22};
+    int sz = sizeof(a) / sizeof(a[0]);
 
-
-// 左孩子 *2 + 1
-// 右孩子 *2 + 2
-
-// 父亲：（n -1）/ 2
-
-    int a[] = {27, 15, 19, 18, 28, 34, 65, 49, 25, 37};
     Heap hp;
-    HeapInit(&hp, a, sizeof(a) / sizeof(HPDataType));
 
-    for(int i = 0; i < sizeof(a) / sizeof(int); i++)
+    HeapInit(&hp, a, sz);
+
+    for(int i = 0; i < hp._size ;i++)
     {
         printf("%d ", hp._a[i]);
     }
     printf("\n");
 
-// 向下调整算法，要求树的左右都是大小堆
-    // int sz = sizeof(a) / sizeof(a[0]);
-    // HeapSortDesc(a, sz);
+    HeapPush(&hp, 0);
 
-    // for(int i = 0; i < sz; i++)
-    // {
-    //     printf("%d ", a[i]);
-    // }
-    // printf("\n");
-
-    HeapPush(&hp, 0);
-    HeapPush(&hp, 0);
-    HeapPush(&hp, 0);
-    for(int i = 0; i < sizeof(a) / sizeof(int); i++)
+    for(int i = 0; i < hp._size ;i++)
     {
         printf("%d ", hp._a[i]);
     }
     printf("\n");
 
-// topK
-// 堆排序
-// 建堆  heappop 9次
-// 10亿个数据
-    
+
+
 
 
 

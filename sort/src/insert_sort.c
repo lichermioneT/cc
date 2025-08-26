@@ -19,14 +19,3 @@ void Insert_sort(int* arr, int sz)
     }
 }
 
-// (n-1)*(n -2);
-
-void print_arr(int* a, int sz)
-{
-    for(int i = 0; i < sz; i++)
-    {
-        printf("%d ", a[i]);
-    }
-    printf("\n");
-
-}
